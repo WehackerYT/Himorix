@@ -3,7 +3,7 @@
 import { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { Search, Menu, X, ChevronDown, Code, Database, Globe, Smartphone, Cloud, Shield, Cpu, Palette, BarChart, Brain, MessageSquare, Eye, Lock, Users, AlertTriangle, CheckCircle2, Award } from "lucide-react";
+import { Search, Menu, X, ChevronDown, Code, Database, Globe, Smartphone, Cloud, Shield, Cpu, Palette, BarChart, Brain, MessageSquare, Eye, Lock, Users, AlertTriangle, CheckCircle2, Award, Server, Wrench, Monitor, HardDrive, Settings, Mail } from "lucide-react";
 
 export default function Header() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
@@ -61,6 +61,44 @@ export default function Header() {
       icon: BarChart,
       description: "Business intelligence and analytics",
       href: "/services/analytics"
+    }
+  ];
+
+  const vpsMenu = [
+    {
+      title: "VPS Hosting",
+      icon: Server,
+      description: "For more power and control",
+      href: "/vps/vps-hosting",
+      badge: null
+    },
+    {
+      title: "Managed VPS Hosting",
+      icon: Wrench,
+      description: "We manage your VPS for you",
+      href: "/vps/managed-vps",
+      badge: "POPULAR"
+    },
+    {
+      title: "Windows VPS",
+      icon: Monitor,
+      description: "Ideal for ASP.NET and Windows apps",
+      href: "/vps/windows-vps",
+      badge: null
+    },
+    {
+      title: "Dedicated Server",
+      icon: HardDrive,
+      description: "Built for large-scale projects",
+      href: "/vps/dedicated-server",
+      badge: null
+    },
+    {
+      title: "Custom Server Build",
+      icon: Settings,
+      description: "Servers built exactly to your requirements",
+      href: "/vps/custom-server-build",
+      badge: "CUSTOM"
     }
   ];
 
@@ -263,7 +301,72 @@ export default function Header() {
                   </div>
                 </div>
               </div>
-              <div 
+              <div
+                className="relative group cursor-pointer flex items-center hover:text-pink-500 transition-all duration-300 py-8 hover:scale-105"
+                onMouseEnter={() => setActiveDropdown("vps")}
+                onMouseLeave={() => setActiveDropdown(null)}
+              >
+                <Link href="/vps" className="flex items-center">VPS &amp; Dedicated <ChevronDown className="ml-1 w-4 h-4 transition-transform duration-300 group-hover:rotate-180" /></Link>
+
+                {/* VPS & Dedicated Dropdown Menu */}
+                <div className={`absolute top-full left-1/2 -translate-x-1/2 w-[420px] bg-gray-900 rounded-xl shadow-xl border border-gray-700 overflow-hidden transition-all duration-300 transform ${
+                  activeDropdown === "vps" ? "opacity-100 translate-y-0 visible" : "opacity-0 -translate-y-2 invisible"
+                }`}>
+                  <div className="grid grid-cols-1 gap-0">
+                    {vpsMenu.map((item, index) => (
+                      <Link
+                        key={index}
+                        href={item.href}
+                        className="group/item p-3 hover:bg-gray-800 transition-colors border-b border-white/5"
+                      >
+                        <div className="flex items-start gap-2">
+                          <div className="w-8 h-8 bg-pink-600 rounded-md flex items-center justify-center text-white group-hover/item:bg-pink-500 transition-colors flex-shrink-0">
+                            <item.icon className="w-4 h-4" />
+                          </div>
+                          <div className="flex-1 min-w-0">
+                            <div className="flex items-center justify-between gap-2">
+                              <h4 className="font-semibold text-white text-xs mb-0.5 group-hover/item:text-pink-400 transition-colors">
+                                {item.title}
+                              </h4>
+                              {item.badge && (
+                                <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full flex-shrink-0 ${
+                                  item.badge === "CUSTOM" ? "bg-pink-600/20 text-pink-400" : "bg-green-500/20 text-green-400"
+                                }`}>
+                                  {item.badge}
+                                </span>
+                              )}
+                            </div>
+                            <p className="text-xs text-gray-400 leading-tight group-hover/item:text-gray-300">
+                              {item.description}
+                            </p>
+                          </div>
+                        </div>
+                      </Link>
+                    ))}
+
+                    {/* Requirements CTA */}
+                    <a
+                      href="mailto:info@himorix.com?subject=VPS%20%2F%20Dedicated%20Server%20Requirement"
+                      className="group/item p-3 bg-pink-600/10 hover:bg-pink-600/20 transition-colors"
+                    >
+                      <div className="flex items-center gap-2">
+                        <div className="w-8 h-8 bg-pink-600 rounded-md flex items-center justify-center text-white flex-shrink-0">
+                          <Mail className="w-4 h-4" />
+                        </div>
+                        <div className="flex-1 min-w-0">
+                          <h4 className="font-semibold text-pink-400 text-xs mb-0.5">
+                            Share your VPS / server requirements
+                          </h4>
+                          <p className="text-xs text-gray-300 leading-tight font-medium">
+                            info@himorix.com
+                          </p>
+                        </div>
+                      </div>
+                    </a>
+                  </div>
+                </div>
+              </div>
+              <div
                 className="relative group cursor-pointer flex items-center hover:text-pink-500 transition-all duration-300 py-8 hover:scale-105"
                 onMouseEnter={() => setActiveDropdown("data-ai")}
                 onMouseLeave={() => setActiveDropdown(null)}
@@ -640,6 +743,73 @@ export default function Header() {
                         </div>
                       </Link>
                     ))}
+                  </div>
+                </div>
+              </div>
+
+              {/* VPS & Dedicated with Submenu */}
+              <div className="border-b border-gray-700">
+                <button
+                  onClick={() => setActiveDropdown(activeDropdown === "mobile-vps" ? null : "mobile-vps")}
+                  className="w-full px-3 py-3 text-base font-medium text-gray-200 hover:text-pink-500 hover:bg-gray-800 rounded-md flex items-center justify-between transition-colors"
+                >
+                  <span>VPS &amp; Dedicated</span>
+                  <ChevronDown className={`w-4 h-4 transition-transform duration-300 ${
+                    activeDropdown === "mobile-vps" ? "rotate-180" : ""
+                  }`} />
+                </button>
+
+                {/* Mobile VPS Submenu */}
+                <div className={`overflow-hidden transition-all duration-300 ${
+                  activeDropdown === "mobile-vps" ? "max-h-[600px] opacity-100" : "max-h-0 opacity-0"
+                }`}>
+                  <div className="px-3 py-2 space-y-1">
+                    {vpsMenu.map((item, index) => (
+                      <Link
+                        key={index}
+                        href={item.href}
+                        className="flex items-start gap-3 p-3 text-sm text-gray-300 hover:text-pink-500 hover:bg-gray-800 rounded-md transition-colors"
+                        onClick={() => setIsMobileMenuOpen(false)}
+                      >
+                        <div className="w-8 h-8 bg-pink-100 rounded-md flex items-center justify-center text-pink-600 flex-shrink-0">
+                          <item.icon className="w-4 h-4" />
+                        </div>
+                        <div className="flex-1 min-w-0">
+                          <div className="flex items-center gap-2">
+                            <h4 className="font-medium text-gray-200 mb-0.5">
+                              {item.title}
+                            </h4>
+                            {item.badge && (
+                              <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full flex-shrink-0 ${
+                                item.badge === "CUSTOM" ? "bg-pink-600/20 text-pink-400" : "bg-green-500/20 text-green-400"
+                              }`}>
+                                {item.badge}
+                              </span>
+                            )}
+                          </div>
+                          <p className="text-xs text-gray-400 leading-tight">
+                            {item.description}
+                          </p>
+                        </div>
+                      </Link>
+                    ))}
+                    <a
+                      href="mailto:info@himorix.com?subject=VPS%20%2F%20Dedicated%20Server%20Requirement"
+                      className="flex items-start gap-3 p-3 text-sm rounded-md bg-pink-600/10 hover:bg-pink-600/20 transition-colors"
+                      onClick={() => setIsMobileMenuOpen(false)}
+                    >
+                      <div className="w-8 h-8 bg-pink-600 rounded-md flex items-center justify-center text-white flex-shrink-0">
+                        <Mail className="w-4 h-4" />
+                      </div>
+                      <div className="flex-1 min-w-0">
+                        <h4 className="font-medium text-pink-400 mb-0.5">
+                          Share your server requirements
+                        </h4>
+                        <p className="text-xs text-gray-300 leading-tight font-medium">
+                          info@himorix.com
+                        </p>
+                      </div>
+                    </a>
                   </div>
                 </div>
               </div>
